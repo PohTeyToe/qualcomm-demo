@@ -59,15 +59,14 @@ export function Hero() {
   return (
     <header className="hero">
       <div className="hero-copy">
-        <p className="kicker">Chain-of-Edits, running in your browser</p>
         <h1>
           A 1B model fixes {times}× as many bugs by editing them
         </h1>
         <p className="src">
-          {PAPER.authors} (Qualcomm AI Research), <a href={PAPER.url}>Table 3</a>: {TABLE3["1B"].edit.p1}% vs {TABLE3["1B"].direct.p1}% of{" "}
-          {PAPER.testSize.toLocaleString()} broken programs, pass@1.
+          {PAPER.authors}, <a href={PAPER.table3}>Table 3</a>: {TABLE3["1B"].edit.p1}% vs {TABLE3["1B"].direct.p1}% of{" "}
+          {PAPER.testSize.toLocaleString()} broken programs, first try.
         </p>
-        <p className="lede">Watch their 1B model repair a real bug, then fool its fix.</p>
+        <p className="lede">Watch their 1B model fix a real bug. Then fool the fix.</p>
       </div>
 
       <div className="hero-dial">
@@ -89,13 +88,13 @@ export function Hero() {
               </div>
               <figcaption>
                 <b>{row[m].p1}%</b> {LABEL[m]}
+                {m === "direct" && <small> base model, 3 examples</small>}
               </figcaption>
             </figure>
           ))}
         </div>
         <p className="fine">
-          Each square is one in 100 broken programs, rounded. {MODEL_NAME[size]}.{" "}
-          {winner === "edit" ? "Editing wins at this size." : "At 8B the order flips: answering directly wins."}
+          A square is 1 in 100, rounded. {MODEL_NAME[size]}.{winner === "edit" ? "" : " At 8B the order flips."}
         </p>
       </div>
 
@@ -113,7 +112,7 @@ export function Hero() {
               {MODEL_TRACE.tests.map((a, i) => (
                 <li key={i} className={tests[i] === null ? "" : tests[i] ? "ok" : "bad"}>
                   <i>{tests[i] === null ? "·" : tests[i] ? "✓" : "✗"}</i>
-                  <code>{a.replace(/^assert fill_spaces/, "")}</code>
+                  <code>{a.replace(/^assert /, "")}</code>
                 </li>
               ))}
             </ul>
@@ -145,8 +144,7 @@ export function Hero() {
           <a href="#fool">Try to fool the fix ↓</a>
         </div>
         <p className="fine stage-note">
-          The model's real output, from Box 5 of the paper, run again here. It's drawn on a phone because Meta built Llama 3.2 1B for phones; the paper ran
-          it on a GPU.
+          Box 5 of the paper, replayed. The phone is a drawing.
         </p>
       </div>
     </header>

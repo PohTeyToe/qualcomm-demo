@@ -35,6 +35,7 @@ export function Playground() {
   const [text, setText] = useState("");
   const [find, setFind] = useState("");
   const [busy, setBusy] = useState(false);
+  const [hot, setHot] = useState<number | undefined>();
   const [auto, setAuto] = useState(false);
   const [mine, setMine] = useState(false);
   const [myCode, setMyCode] = useState("def add_tax(price, rate):\n    total = price * (1 + rate)\n    return round(total, 2)");
@@ -54,6 +55,9 @@ export function Playground() {
         if (g !== gen.current) return;
         if (r && (r.kind !== "pass" || k === 7)) {
           setBroken(b);
+          setText("");
+          setFind("");
+          setHot(undefined);
           setLines(b.start);
           setResult(r);
           setLog([]);
@@ -99,7 +103,10 @@ export function Playground() {
     setLines(next);
     setResult(after);
     setLog((l) => [...l, { cmd, turn, r: reward(turn, "OnlyWhenSolved"), result: after, note }]);
-    setSel(a && a.op !== "EXIT" && a.op !== "DELL" ? a.line : undefined);
+    setHot(a && a.op !== "EXIT" && a.op !== "DELL" && valid ? a.line : undefined);
+    setSel(undefined);
+    setText("");
+    setFind("");
     setBusy(false);
   }
 
@@ -121,6 +128,7 @@ export function Playground() {
     setResult(r);
     setLog([]);
     setSel(undefined);
+    setHot(undefined);
     setBusy(false);
   }
 
@@ -162,7 +170,7 @@ export function Playground() {
     const tests = myTests.split("\n").map((s) => s.trim()).filter(Boolean);
     if (!tests.length) return setMyErr("Add at least one assert line.");
     const r = await verify(myCode, tests);
-    if (r.kind !== "pass") return setMyErr("Your code has to pass its own tests first. " + r.feedback.split("\n")[0]);
+    if (r.kind !== "pass") return setMyErr("Your code has to pass its own tests first. " + r.feedback.split("\n").slice(0, 3).join(" "));
     setMyErr("");
     const t: Task = { task_id: "yours", text: "Your own function", code: myCode, tests };
     const rest = (TASKS as Task[]);
@@ -186,12 +194,12 @@ export function Playground() {
 
       <div className="play-controls">
         <div className="chips" role="group" aria-label="Function to repair">
-          {tasks.slice(0, 7).map((t, i) => (
+          {tasks.slice(0, tasks[0].task_id === "yours" ? 8 : 7).map((t, i) => (
             <button key={String(t.task_id)} type="button" className={i === ti ? "on" : ""} aria-pressed={i === ti} onClick={() => setTi(i)}>
               {fname(t.code)}
             </button>
           ))}
-          <button type="button" className={mine ? "on ghost" : "ghost"} aria-expanded={mine} onClick={() => setMine((m) => !m)}>
+          <button type="button" className={mine ? "on ghost sans" : "ghost sans"} aria-expanded={mine} onClick={() => setMine((m) => !m)}>
             ✎ Use my own code
           </button>
         </div>
@@ -228,16 +236,20 @@ export function Playground() {
       <div className="play-grid">
         <div className="play-editor">
           <p className="task-text">
-            <b>{task.task_id === "yours" ? "Your function" : `MBPP task ${task.task_id}`}:</b> {task.text}
+            {task.task_id === "yours" ? <b>Your own function</b> : <><b>MBPP task {task.task_id}:</b> {task.text}</>}
           </p>
           {py !== "ready" ? (
             <div className="loading">{py === "failed" ? "Python didn't load in this browser." : "Loading Python in your browser (about 7 MB, once)…"}</div>
           ) : (
-            <Editor lines={lines} tests={tests} hot={log.length ? sel : undefined} selected={sel} onPick={over ? undefined : pick} label="Your editor" />
+            <Editor lines={lines} tests={tests} hot={hot} selected={sel} onPick={over ? undefined : pick} label="Your editor" />
           )}
           {broken && (
             <div className="fine">
               Broken with: {broken.kinds.join(", ")}. {result && result.kind !== "pass" && result.feedback && <FeedbackPeek text={result.feedback} />}
+              <details className="original">
+                <summary>Show the original</summary>
+                <pre>{task.code}</pre>
+              </details>
             </div>
           )}
         </div>

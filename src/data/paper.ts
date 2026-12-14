@@ -8,6 +8,7 @@ export const PAPER = {
   title: "Replacing thinking with tool usage enables reasoning in small language models",
   authors: "Rainone, Bakker, Memisevic",
   url: "https://arxiv.org/abs/2507.05065",
+  table3: "https://arxiv.org/pdf/2507.05065v1#page=9",
   testSize: 1317, // Section 5.1: "the remaining 1317 problems are used as the test split"
   maxTurns: 10, // Section 5.3 and Tables 7 to 9: "solve the task ... within 10 turns"
 };

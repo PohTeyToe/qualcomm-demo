@@ -254,6 +254,10 @@ main {
   margin-top: 0.4rem;
   line-height: 1.25;
 }
+.grid-card figcaption small {
+  display: block;
+  font-size: 0.68rem;
+}
 .grid-card figcaption b {
   display: block;
   font-size: 1.15rem;
@@ -614,6 +618,28 @@ section {
   grid-template-columns: 1.2fr 1fr;
   gap: 1.2rem;
   align-items: start;
+}
+.play-editor,
+.play-side,
+.hero-copy,
+.hero-dial,
+.hero-stage {
+  min-width: 0;
+}
+.chips button.sans {
+  font-family: var(--sans);
+}
+.original summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.original pre {
+  font-size: 0.72rem;
+  background: #fafbff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem;
+  overflow-x: auto;
 }
 .task-text {
   font-size: 0.9rem;
@@ -994,10 +1020,11 @@ section {
     grid-template-columns: 1fr;
     grid-template-areas: "copy" "stage" "dial";
   }
+  .hero,
   .play-grid,
   .about-grid,
   .mine {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 560px) {

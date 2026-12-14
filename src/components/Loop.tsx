@@ -62,10 +62,11 @@ export function Loop() {
     <section className="loop" id="loop">
       <div className="sec-head">
         <p className="kicker">A question for the authors</p>
-        <h2>As written, the reward pays a fix-break loop {ratio}× a clean fix</h2>
+        <h2>Could a fix-break loop out-earn a clean fix?</h2>
         <p>
-          The reward the paper picked pays 1.0 when the code becomes fixed. Not saying EXIT after a fix costs 0.5. So a model that fixes, breaks and fixes
-          again earns more than one that stops.
+          The reward the paper picked pays 1.0 when the code becomes fixed, and costs 0.5 for each turn without EXIT after a fix. If the episode keeps
+          going after a fix, fixing, breaking and fixing again earns {ratio}× a clean fix. The training code isn't public, so the real environment may
+          simply end the episode at the first fix.
         </p>
       </div>
 
@@ -131,9 +132,8 @@ export function Loop() {
           <code>{line4}</code>
         </div>
         <p className="fine">
-          Worked out from the reward as Section 4.2 and Appendix C.3 describe it, on the paper's own Box 5 task, assuming the model can keep editing
-          after a fix. The training code isn't public, so the real environment may already stop this, say by ending the episode at the first fix. With
-          UnitTestFraction the fixes and breaks cancel out, and the four missed EXITs cost 2.0, so the loop ends at −1.0.
+          Worked out from the reward as Section 4.2 and Appendix C.3 describe it, on the paper's own Box 5 task. With UnitTestFraction the fixes and
+          breaks cancel out, and the four missed EXITs cost 2.0, so the loop ends at −1.0.
         </p>
       </div>
     </section>

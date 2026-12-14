@@ -60,7 +60,7 @@ function About() {
           <p>
             No model runs on this page. The trained models, the Llama-written test bugs and the training code aren't public, so you play the model
             yourself. The fix-break loop is my own trace, scored with the reward as the paper describes it. Typos and donor lines follow Appendix B.1; the typo alphabet (letters, digits and underscore) is mine. Error messages for cases the paper doesn't
-            show are mine. The phone is a drawing.
+            show are mine. The phone is a drawing: Meta sized Llama 3.2 1B for phones, but the paper ran it on a GPU.
           </p>
         </details>
         <details>
