@@ -61,7 +61,7 @@ export function Hero() {
       <div className="hero-copy">
         <p className="kicker">Chain-of-Edits, running in your browser</p>
         <h1>
-          A 1B model fixes {times}× more bugs by editing them
+          A 1B model fixes {times}× as many bugs by editing them
         </h1>
         <p className="src">
           {PAPER.authors} (Qualcomm AI Research), <a href={PAPER.url}>Table 3</a>: {TABLE3["1B"].edit.p1}% vs {TABLE3["1B"].direct.p1}% of{" "}

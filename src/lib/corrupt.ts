@@ -4,7 +4,8 @@
 //
 // Choices the paper leaves open, made here: line 1 (the empty line) is never touched;
 // typos use lowercase letters, digits and "_"; a start that still passes every test is
-// thrown away and drawn again (in the game only, see pickStart in Playground).
+// thrown away and drawn again (in the game only, see Playground). Donor lines for "add"
+// and "replace" must come from other functions; the caller passes only those.
 import { type Action, apply } from "./dsl.ts";
 
 export type Rng = () => number;
@@ -29,19 +30,27 @@ export type Kind = (typeof KINDS)[number];
 const ALPHA = "abcdefghijklmnopqrstuvwxyz0123456789_";
 const PRINTABLE = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_()[]{}:;.,=+-*/<>!'\" ";
 
-// One random string at Damerau-Levenshtein distance 1 from w.
-export function typo(r: Rng, w: string): string {
-  for (let tries = 0; tries < 50; tries++) {
-    const op = int(r, 0, 3);
-    const i = int(r, 0, w.length - 1);
-    let t = w;
-    if (op === 0 && w.length > 1) t = w.slice(0, i) + w.slice(i + 1);
-    else if (op === 1) t = w.slice(0, i) + pick(r, [...ALPHA]) + w.slice(i);
-    else if (op === 2) t = w.slice(0, i) + pick(r, [...ALPHA]) + w.slice(i + 1);
-    else if (op === 3 && i < w.length - 1) t = w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2);
-    if (t !== w && t.length > 0) return t;
+// Every distinct string at Damerau-Levenshtein distance 1 from w (deletions, insertions,
+// substitutions, adjacent swaps), using ALPHA for new characters.
+export function neighbours(w: string): string[] {
+  const out = new Set<string>();
+  for (let i = 0; i <= w.length; i++) {
+    for (const c of ALPHA) out.add(w.slice(0, i) + c + w.slice(i));
+    if (i < w.length) {
+      out.add(w.slice(0, i) + w.slice(i + 1));
+      for (const c of ALPHA) out.add(w.slice(0, i) + c + w.slice(i + 1));
+    }
+    if (i < w.length - 1) out.add(w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2));
   }
-  return w + "_";
+  out.delete(w);
+  out.delete("");
+  return [...out];
+}
+
+// Appendix B.1: the typo is "selected uniformly at random from the set of strings that
+// have Levenshtein-Damerau distance of 1 to the selected word".
+export function typo(r: Rng, w: string): string {
+  return pick(r, neighbours(w));
 }
 
 type Step = { kind: Kind; lines: string[]; undo: Action };

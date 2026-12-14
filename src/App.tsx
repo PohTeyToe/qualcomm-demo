@@ -50,7 +50,7 @@ function About() {
           <summary>Quoted from the paper</summary>
           <p>
             Pass rates from Table 3 ({PAPER.testSize.toLocaleString()} test tasks, pass@1; pass@4 for 1B is {TABLE3["1B"].edit.p4}% editing vs{" "}
-            {TABLE3["1B"].direct.p4}% direct). The 1B model's trace is Box 5, and the note that its fix ignores commas and dots sits right under it. The
+            {TABLE3["1B"].direct.p4}% direct). The 1B model's trace is Box 5, and the note that its fix ignores commas and dots is in the text that introduces it (Appendix B.2). The
             reward terms are from Section 4.2 and Appendix C.3. Appendix Table 6's 3-shot "repair dataset" numbers match Table 3's s1K column, not its
             direct-answer column; this page follows Table 3, which the text agrees with.
           </p>
@@ -59,7 +59,7 @@ function About() {
           <summary>Not real, or not public</summary>
           <p>
             No model runs on this page. The trained models, the Llama-written test bugs and the training code aren't public, so you play the model
-            yourself. The fix-break loop is my own trace, scored with the reward as the paper describes it. Error messages for cases the paper doesn't
+            yourself. The fix-break loop is my own trace, scored with the reward as the paper describes it. Typos and donor lines follow Appendix B.1; the typo alphabet (letters, digits and underscore) is mine. Error messages for cases the paper doesn't
             show are mine. The phone is a drawing.
           </p>
         </details>

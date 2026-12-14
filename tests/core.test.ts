@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { apply, format, parse, toLines, type Action } from "../src/lib/dsl.ts";
-import { breakCode, rng, typo } from "../src/lib/corrupt.ts";
+import { breakCode, neighbours, rng, typo } from "../src/lib/corrupt.ts";
 import { reward, total, type Turn } from "../src/lib/reward.ts";
 import { LOOP_TRACES, MODEL_TRACE } from "../src/data/paper.ts";
 
@@ -28,6 +28,16 @@ test("apply follows the paper: ADDL inserts at the line, REPW replaces every cop
   assert.equal(apply(l, { op: "ADDL", line: 5, text: "x" }).ok, false);
 });
 
+test("typo draws uniformly from every distinct one-edit neighbour", () => {
+  const n = neighbours("x");
+  assert.ok(n.includes("x_") && n.includes("_x") && n.includes("xx"));
+  assert.equal(new Set(n).size, n.length);
+  const seen = new Set<string>();
+  const r = rng(1);
+  for (let i = 0; i < 20000; i++) seen.add(typo(r, "x"));
+  assert.equal(seen.size, n.length);
+});
+
 test("typo is always one edit away", () => {
   const r = rng(7);
   for (let i = 0; i < 500; i++) {
@@ -39,9 +49,9 @@ test("typo is always one edit away", () => {
 });
 
 test("every generated demonstration repairs its broken start exactly", () => {
-  const donors = tasks.flatMap((t: any) => t.code.split("\n").filter((x: string) => x.trim()));
   for (let seed = 1; seed <= 400; seed++) {
     const task = tasks[seed % tasks.length];
+    const donors = tasks.filter((t: any) => t !== task).flatMap((t: any) => t.code.split("\n").filter((x: string) => x.trim()));
     const lines = toLines(task.code);
     const count = 1 + (seed % 5);
     const b = breakCode(lines, donors, count, rng(seed));

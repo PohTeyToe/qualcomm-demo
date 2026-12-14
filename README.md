@@ -21,10 +21,10 @@ isn't involved.
   paper's commands (ADDL, REPL, REPW, DELL, EXIT) in at most 10 turns. Each turn is scored with the
   paper's reward. "Watch the training-data fix" plays the demonstration the recipe would train on.
 - **Fool it.** Runs the 1B model's fix and MBPP's reference answer on any text you type. The fix
-  passes all three tests but ignores commas and dots, as the paper notes under Box 5.
-- **Reward loop.** Scores two 10-turn traces on the Box 5 task with the reward as Section 4.2 and
+  passes all three tests but ignores commas and dots, as the paper notes in the text that introduces Box 5 (Appendix B.2).
+- **Reward loop.** Scores two traces on the Box 5 task, a clean fix (2 turns) and a fix, break, fix loop (10 turns, the limit), with the reward as Section 4.2 and
   Appendix C.3 describe it. As written, OnlyWhenSolved pays a fix, break, fix loop 3.0 and a
-  clean fix 1.0; UnitTestFraction pays the loop -1.0.
+  clean fix 1.0; UnitTestFraction pays the loop -1.0 (fixes and breaks cancel, four missed EXITs cost 2.0). This assumes the model can keep editing after a fix.
 
 ## What is real and what is not
 
@@ -43,6 +43,8 @@ Not real, or not public:
   not public. The visitor plays the model.
 - The fix, break, fix trace is this demo's own, scored with the reward as written. The real
   environment may stop it, for example by ending an episode at the first fix.
+- Typos are drawn uniformly from every string one Damerau-Levenshtein edit away, and added or
+  replacing lines come from other functions, as Appendix B.1 says.
 - Choices the paper leaves open: line 1 (the empty line) is never corrupted; typos use lowercase
   letters, digits and `_`; an out-of-range line number counts as a bad command; in the game, a
   broken start that still passes every test is drawn again. Feedback wording for errors the paper

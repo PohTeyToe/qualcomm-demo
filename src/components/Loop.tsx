@@ -131,9 +131,9 @@ export function Loop() {
           <code>{line4}</code>
         </div>
         <p className="fine">
-          Worked out from the reward as Section 4.2 and Appendix C.3 describe it, on the paper's own Box 5 task. The training code isn't public, so the
-          real environment may already stop this, say by ending the episode at the first fix. With UnitTestFraction the loop loses, because each break
-          costs what the fix earned.
+          Worked out from the reward as Section 4.2 and Appendix C.3 describe it, on the paper's own Box 5 task, assuming the model can keep editing
+          after a fix. The training code isn't public, so the real environment may already stop this, say by ending the episode at the first fix. With
+          UnitTestFraction the fixes and breaks cancel out, and the four missed EXITs cost 2.0, so the loop ends at −1.0.
         </p>
       </div>
     </section>

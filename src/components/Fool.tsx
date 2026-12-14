@@ -56,7 +56,7 @@ export function Fool() {
         <p className="kicker">Passing isn't the same as working</p>
         <h2>The fix passes all 3 tests. Does it do the job?</h2>
         <p>
-          The task says spaces, commas <i>and</i> dots become colons. The tests only use spaces. The paper says so itself, under Box 5. Type anything.
+          The task says spaces, commas <i>and</i> dots become colons. The tests only use spaces. The paper points this out itself, right before Box 5. Type anything.
         </p>
       </div>
       <div className="fool-body">

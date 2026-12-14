@@ -11,7 +11,9 @@ type Task = { task_id: number | "yours"; text: string; code: string; tests: stri
 type Logged = { cmd: string; turn: Turn; r: number; result: Result | null; note?: string };
 type Mode = "REPL" | "REPW" | "DELL" | "ADDL-above" | "ADDL-below" | "raw";
 
-const DONORS = (TASKS as Task[]).flatMap((t) => t.code.split("\n").filter((l) => l.trim()));
+// Appendix B.1: added and replacing lines come from a different ground-truth snippet.
+const donorsFor = (id: Task["task_id"]) =>
+  (TASKS as Task[]).filter((t) => t.task_id !== id).flatMap((t) => t.code.split("\n").filter((l) => l.trim()));
 const fname = (code: string) => /def\s+(\w+)/.exec(code)?.[1] ?? "your function";
 const frac = (r: Result | null) => (r ? r.passed.filter(Boolean).length / Math.max(1, r.passed.length) : 0);
 const solved = (r: Result | null) => r?.kind === "pass";
@@ -47,7 +49,7 @@ export function Playground() {
     (async () => {
       setBusy(true);
       for (let k = 0; k < 8; k++) {
-        const b = breakCode(toLines(task.code), DONORS, count, rng(seed * 101 + k));
+        const b = breakCode(toLines(task.code), donorsFor(task.task_id), count, rng(seed * 101 + k));
         const r = await verify(toCode(b.start), task.tests).catch(() => null);
         if (g !== gen.current) return;
         if (r && (r.kind !== "pass" || k === 7)) {
