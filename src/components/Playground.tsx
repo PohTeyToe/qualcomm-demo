@@ -26,6 +26,9 @@ export function Playground() {
   const [count, setCount] = useState(2);
   const [seed, setSeed] = useState(11);
   const task = tasks[ti];
+  // A short function can't take five corruptions and still be about itself.
+  const cap = Math.max(1, Math.min(5, task.code.split("\n").filter((l) => l.trim()).length - 1));
+  const used = Math.min(count, cap);
   const [broken, setBroken] = useState<Broken | null>(null);
   const [lines, setLines] = useState<string[]>(() => toLines(task.code));
   const [result, setResult] = useState<Result | null>(null);
@@ -50,7 +53,7 @@ export function Playground() {
     (async () => {
       setBusy(true);
       for (let k = 0; k < 8; k++) {
-        const b = breakCode(toLines(task.code), donorsFor(task.task_id), count, rng(seed * 101 + k));
+        const b = breakCode(toLines(task.code), donorsFor(task.task_id), used, rng(seed * 101 + k));
         const r = await verify(toCode(b.start), task.tests).catch(() => null);
         if (g !== gen.current) return;
         if (r && (r.kind !== "pass" || k === 7)) {
@@ -68,7 +71,7 @@ export function Playground() {
       }
       setBusy(false);
     })();
-  }, [py, task, count, seed]);
+  }, [py, task, used, seed]);
 
   const over = log.length >= PAPER.maxTurns || log.at(-1)?.turn.exit;
   const score = useMemo(() => log.reduce((s, l) => s + l.r, 0), [log]);
@@ -205,9 +208,9 @@ export function Playground() {
         </div>
         <label className="slider">
           <span>
-            How broken: <b>{count}</b> {count === 1 ? "corruption" : "corruptions"}
+            How broken: <b>{used}</b> {used === 1 ? "corruption" : "corruptions"}
           </span>
-          <input type="range" min={1} max={5} value={count} onChange={(e) => setCount(Number(e.target.value))} />
+          <input type="range" min={1} max={cap} value={used} onChange={(e) => setCount(Number(e.target.value))} />
         </label>
         <button type="button" onClick={() => setSeed((s) => s + 1)} disabled={py !== "ready"}>
           ⟳ Break it differently
@@ -305,7 +308,7 @@ export function Playground() {
           <div className="meter" aria-live="polite">
             <span>Reward so far</span>
             <b className={score > 0 ? "up" : score < 0 ? "down" : ""}>{sign(score)}</b>
-            <span className="fine">OnlyWhenSolved, −0.5 for bad syntax or no EXIT after a fix</span>
+            <span className="fine">OnlyWhenSolved, −0.5 for a bad command or no EXIT after a fix</span>
           </div>
 
           <ol className="chain" aria-label="Your chain of edits">

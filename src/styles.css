@@ -1046,6 +1046,10 @@ section {
   .phone-screen {
     min-height: 340px;
   }
+  .play-editor .ln {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
