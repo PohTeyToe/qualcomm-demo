@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env*
+*.local
+__pycache__/
+.vercel/
+.playwright-cli/
+_review_screenshots/
+# Build notes: name people and research, stay out of the public repo.
+BRIEF.md
+REVIEW.md

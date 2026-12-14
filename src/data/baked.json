@@ -1,0 +1,315 @@
+{
+ "python": "3.11.15",
+ "model": [
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = re.sub(r'([,\\.])', r':', s)",
+    "    return s"
+   ],
+   "result": {
+    "kind": "fail",
+    "passed": [
+     false,
+     false,
+     false
+    ],
+    "feedback": "Test number 1 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Boult Curve Wireless Neckband') == 'Boult:Curve:Wireless:Neckband'\nTest number 2 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Stereo Sound Sweatproof') == 'Stereo:Sound:Sweatproof'\nTest number 3 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Probass Curve Audio') == 'Probass:Curve:Audio'"
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  }
+ ],
+ "clean": [
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = re.sub(r'([,\\.])', r':', s)",
+    "    return s"
+   ],
+   "result": {
+    "kind": "fail",
+    "passed": [
+     false,
+     false,
+     false
+    ],
+    "feedback": "Test number 1 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Boult Curve Wireless Neckband') == 'Boult:Curve:Wireless:Neckband'\nTest number 2 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Stereo Sound Sweatproof') == 'Stereo:Sound:Sweatproof'\nTest number 3 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Probass Curve Audio') == 'Probass:Curve:Audio'"
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  }
+ ],
+ "loop": [
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = re.sub(r'([,\\.])', r':', s)",
+    "    return s"
+   ],
+   "result": {
+    "kind": "fail",
+    "passed": [
+     false,
+     false,
+     false
+    ],
+    "feedback": "Test number 1 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Boult Curve Wireless Neckband') == 'Boult:Curve:Wireless:Neckband'\nTest number 2 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Stereo Sound Sweatproof') == 'Stereo:Sound:Sweatproof'\nTest number 3 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Probass Curve Audio') == 'Probass:Curve:Audio'"
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \";\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "fail",
+    "passed": [
+     false,
+     false,
+     false
+    ],
+    "feedback": "Test number 1 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Boult Curve Wireless Neckband') == 'Boult:Curve:Wireless:Neckband'\nTest number 2 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Stereo Sound Sweatproof') == 'Stereo:Sound:Sweatproof'\nTest number 3 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Probass Curve Audio') == 'Probass:Curve:Audio'"
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \";\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "fail",
+    "passed": [
+     false,
+     false,
+     false
+    ],
+    "feedback": "Test number 1 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Boult Curve Wireless Neckband') == 'Boult:Curve:Wireless:Neckband'\nTest number 2 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Stereo Sound Sweatproof') == 'Stereo:Sound:Sweatproof'\nTest number 3 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Probass Curve Audio') == 'Probass:Curve:Audio'"
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \";\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "fail",
+    "passed": [
+     false,
+     false,
+     false
+    ],
+    "feedback": "Test number 1 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Boult Curve Wireless Neckband') == 'Boult:Curve:Wireless:Neckband'\nTest number 2 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Stereo Sound Sweatproof') == 'Stereo:Sound:Sweatproof'\nTest number 3 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Probass Curve Audio') == 'Probass:Curve:Audio'"
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \";\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "fail",
+    "passed": [
+     false,
+     false,
+     false
+    ],
+    "feedback": "Test number 1 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Boult Curve Wireless Neckband') == 'Boult:Curve:Wireless:Neckband'\nTest number 2 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Stereo Sound Sweatproof') == 'Stereo:Sound:Sweatproof'\nTest number 3 was not successful!\nThe code of the failed test was:\nassert fill_spaces('Probass Curve Audio') == 'Probass:Curve:Audio'"
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  },
+  {
+   "lines": [
+    "",
+    "import re",
+    "def fill_spaces(s):",
+    "    s = s.replace (\" \", \":\")",
+    "    return s"
+   ],
+   "result": {
+    "kind": "pass",
+    "passed": [
+     true,
+     true,
+     true
+    ],
+    "feedback": ""
+   }
+  }
+ ]
+}
