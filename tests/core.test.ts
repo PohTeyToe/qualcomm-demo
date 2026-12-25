@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { apply, format, parse, toLines, type Action } from "../src/lib/dsl.ts";
 import { breakCode, neighbours, rng, typo } from "../src/lib/corrupt.ts";
 import { reward, total, type Turn } from "../src/lib/reward.ts";
+import { testLines } from "../src/lib/testLines.ts";
 import { LOOP_TRACES, MODEL_TRACE } from "../src/data/paper.ts";
 
 const tasks = JSON.parse(readFileSync("src/data/mbpp_tasks.json", "utf8"));
@@ -86,6 +87,12 @@ test("reward: as written, a fix-break-fix loop earns 3.0 and a clean fix 1.0", (
   // The model's own trace: fail, then pass, then EXIT.
   assert.deepEqual(baked.model.map((s: any) => s.result.kind), ["fail", "pass", "pass"]);
   assert.equal(MODEL_TRACE.actions.length, 2);
+});
+
+test("a player's tests count only if at least one line is an assert", () => {
+  for (const none of ["", " \n", "add_tax(100, 0.13) == 113.0", "# assert add_tax(0, 1) == 0", "assert_tax(100)"]) assert.deepEqual(testLines(none), [], none);
+  assert.deepEqual(testLines("r = add_tax(100, 0.13)\r\n\n  assert r == 113.0\n"), ["r = add_tax(100, 0.13)", "assert r == 113.0"]);
+  for (const one of ["assert(add_tax(0, 1) == 0)", "r = add_tax(0, 1); assert r == 0", "for p in [0, 1]: assert add_tax(p, 0) == p"]) assert.deepEqual(testLines(one), [one]);
 });
 
 function dl(a: string, b: string): number {

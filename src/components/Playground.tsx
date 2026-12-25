@@ -4,6 +4,7 @@ import { apply, format, parse, toCode, toLines, type Action } from "../lib/dsl.t
 import { breakCode, rng, type Broken } from "../lib/corrupt.ts";
 import { reward, type Turn } from "../lib/reward.ts";
 import { usePython, verify, type Result } from "../lib/py.ts";
+import { testLines } from "../lib/testLines.ts";
 import { PAPER } from "../data/paper.ts";
 import TASKS from "../data/mbpp_tasks.json";
 
@@ -170,7 +171,7 @@ export function Playground() {
   const draftText = mode === "raw" ? text : draft ? format(draft) + ";" : "Tap a line to edit it";
 
   async function useMine() {
-    const tests = myTests.split("\n").map((s) => s.trim()).filter(Boolean);
+    const tests = testLines(myTests);
     if (!tests.length) return setMyErr("Add at least one assert line.");
     const r = await verify(myCode, tests);
     if (r.kind !== "pass") return setMyErr("Your code has to pass its own tests first. " + r.feedback.split("\n").slice(0, 3).join(" "));
