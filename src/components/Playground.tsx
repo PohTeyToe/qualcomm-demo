@@ -47,8 +47,8 @@ export function Playground() {
   const gen = useRef(0);
 
   // Break the task. A start that still passes every test is drawn again (up to 8 times).
+  // Not tied to py: the restart after an endless edit must not deal again and wipe the turns.
   useEffect(() => {
-    if (py !== "ready") return;
     const g = ++gen.current;
     (async () => {
       setBusy(true);
@@ -71,7 +71,7 @@ export function Playground() {
       }
       setBusy(false);
     })();
-  }, [py, task, used, seed]);
+  }, [task, used, seed]);
 
   const over = log.length >= PAPER.maxTurns || log.at(-1)?.turn.exit;
   const score = useMemo(() => log.reduce((s, l) => s + l.r, 0), [log]);
